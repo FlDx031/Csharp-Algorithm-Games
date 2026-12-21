@@ -1,34 +1,19 @@
 using System;
+using System.Globalization;
 
-// SOLUTION 
-class FizzBuzz
+public static class FizzBuzzGame
 {
-    public static void FizzBuzz()
-{
-    for (int i = 1; i <= 100; i++)
+    public static string FormatNumber(int number)
     {
-        if (i % 3 == 0 && i % 5 == 0)
-        {
-            Console.WriteLine("FizzBuzz");
-        }
-        else if (i % 3 == 0) 
-        {
-            Console.WriteLine("Fizz");
-        }
-        else if (i % 5 == 0) 
-        {
-            Console.WriteLine("Buzz");
-        }
-        else 
-        {
-            Console.WriteLine(i);
-        }
+        if (number % 15 == 0) return "FizzBuzz";
+        if (number % 3 == 0) return "Fizz";
+        if (number % 5 == 0) return "Buzz";
+        return number.ToString(CultureInfo.InvariantCulture);
     }
-}
 
-    
-    public static void Main(string[] args)
+    public static void Main()
     {
-        FizzBuzz(); 
+        for (int number = 1; number <= 100; number++)
+            Console.WriteLine(FormatNumber(number));
     }
 }

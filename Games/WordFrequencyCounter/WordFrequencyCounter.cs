@@ -1,27 +1,41 @@
-public static void WordFrequencyCounter()
-{
-    Console.WriteLine("Please enter a paragraph of text:");
-    string input = Console.ReadLine();
-    string normalizedInput = new string(input.Where(c => !char.IsPunctuation(c)).ToArray()).ToLower();
-    string[] words = normalizedInput.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+using System;
+using System.Collections.Generic;
+using System.Text;
 
-    // Count the frequency of each word
-    Dictionary<string, int> wordFrequencies = new Dictionary<string, int>();
-    foreach (string word in words)
+public static class WordFrequencyGame
+{
+    public static Dictionary<string, int> CountWords(string text)
     {
-        if (wordFrequencies.ContainsKey(word))
+        var counts = new Dictionary<string, int>(StringComparer.Ordinal);
+        var word = new StringBuilder();
+
+        foreach (char character in text)
         {
-            wordFrequencies[word]++;
+            if (char.IsLetterOrDigit(character))
+                word.Append(char.ToLowerInvariant(character));
+            else
+                FinishWord(word, counts);
         }
-        else
-        {
-            wordFrequencies[word] = 1;
-        }
+        FinishWord(word, counts);
+        return counts;
     }
 
-    Console.WriteLine("Word frequencies:");
-    foreach (var pair in wordFrequencies.OrderBy(pair => pair.Key))
+    private static void FinishWord(StringBuilder word, Dictionary<string, int> counts)
     {
-        Console.WriteLine($"{pair.Key}: {pair.Value}");
+        if (word.Length == 0) return;
+        string key = word.ToString();
+        counts.TryGetValue(key, out int count);
+        counts[key] = count + 1;
+        word.Clear();
+    }
+
+    public static void Main()
+    {
+        Console.WriteLine("Enter a paragraph on one line:");
+        var counts = CountWords(Console.ReadLine() ?? "");
+        var words = new List<string>(counts.Keys);
+        words.Sort(StringComparer.Ordinal);
+        foreach (string word in words)
+            Console.WriteLine($"{word}: {counts[word]}");
     }
 }

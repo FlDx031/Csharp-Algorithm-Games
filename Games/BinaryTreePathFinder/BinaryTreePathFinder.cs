@@ -4,8 +4,8 @@ using System.Collections.Generic;
 class TreeNode
 {
     public int Value;
-    public TreeNode Left;
-    public TreeNode Right;
+    public TreeNode? Left;
+    public TreeNode? Right;
 
     public TreeNode(int value)
     {
@@ -17,7 +17,7 @@ class TreeNode
 
 class BinaryTreePathFinder
 {
-    public static List<List<int>> FindPaths(TreeNode root) 
+    public static List<List<int>> FindPaths(TreeNode? root)
     {
         List<List<int>> result = new List<List<int>>();
         if (root == null)
@@ -28,7 +28,7 @@ class BinaryTreePathFinder
         return result;
     }
 
-    private static void TraverseTree(TreeNode node, List<int> currentPath, List<List<int>> result) 
+    private static void TraverseTree(TreeNode? node, List<int> currentPath, List<List<int>> result)
     {
         if (node == null)
             return;
@@ -67,8 +67,8 @@ class BinaryTreePathFinder
         root.Left.Right = new TreeNode(5);
         root.Right.Right = new TreeNode(6);
 
-        // Find and print all paths
         List<List<int>> paths = FindPaths(root);
-        Console.WriteLine(paths); // Output: [[1, 2, 4], [1, 2, 5], [1, 3, 6]]
+        var formatted = paths.ConvertAll(path => "[" + string.Join(", ", path) + "]");
+        Console.WriteLine("[" + string.Join(", ", formatted) + "]");
     }
 }
