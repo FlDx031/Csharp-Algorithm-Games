@@ -1,37 +1,34 @@
-# 🎮 CODING GAMES FOR YOUNG DEVELOPERS
-Welcome to my collection of **C#** programming mini-games designed for junior people. ! 🕹️
+# C# Algorithm Games
 
----
+Ten small C# challenges for practicing algorithms and interview-style problem solving. Each challenge has a Markdown problem with examples, followed by an explanation and a runnable C# solution.
 
-## 📖 About the project
-These 10 games cover a variety of key concepts in algorithmics and data structure manipulation to prepare you for technical interview by having some fun.
+| Challenge | Main idea |
+| --- | --- |
+| [Anagram](Games/Anagram/README.md) | Character counts |
+| [Binary Tree Path Finder](Games/BinaryTreePathFinder/README.md) | Depth-first search |
+| [Customized Sorting](Games/Customized%20sorting/README.md) | Grouping and sorting |
+| [FizzBuzz](Games/FizzBuzz/README.md) | Divisibility |
+| [Guessing Game](Games/Guessing/README.md) | Binary search strategy |
+| [Minimalist Labyrinth](Games/MinimalistLabyrinth/README.md) | Breadth-first search |
+| [Palindrome](Games/Palindrom/README.md) | Two pointers |
+| [Password Generator](Games/PasswordGenerator/README.md) | Random sampling and shuffling |
+| [Tic-Tac-Toe](Games/Tic-Tac-Toe/README.md) | Board state and win detection |
+| [Word Frequency Counter](Games/WordFrequencyCounter/README.md) | Tokenization and a dictionary |
 
-**Each game is created with the purpose to help you to:**  
-- 🎯 Test your problem solving skills.  
-- 💡 Learn key concepts such as Binary Research, hashmap and others.  
-- 🚀 Progress by having some fun.
+## Run a game
 
----
+Install the .NET 10 SDK. Open the problem first and try your own solution, or run the provided one from the repository root:
 
-## 🕹️ Game List
-1. 🧩 **ANAGRAM** : Find out if two words are anagrams.  
-2. 🔄 **CUSTOMIZED SORTING** : Sorting objects regarding some specific rules.  
-3. 🔢 **FIZZBUZZ** : Classic Game !!  
-4. 🎲 **GUESSING GAME** : Guess the number within k trials.
-5. 🔁 **PALINDROME** : Check whether a string is a palindrome.  
-6. 🛠️ **PASSWORD GENERATOR** : Creat a password and check if it's strong enough.  
-7. ❌⭕ **TIC-TAC-TOE** : Classic Game !!
-8. 📊 **WORD FREQUENCY COUNTER** : Count the number of word in a sentence.  
-9. 🌳 **BINARY TREE PATH FINDER** : Creat a binary tree !  
-10. 🧭 **MINIMALIST LABYRINTH** : Try to find the way out from the maze !
+```sh
+dotnet run --file Games/FizzBuzz/FizzBuzz.cs
+```
 
----
+Files with spaces in their paths should be quoted. The games run independently.
 
-## 🛠️ Technology used
-- Programming language : C#
-- Framework : .NET Core
+## Verify the solutions
 
-## 🤝 Contribute
-Contributions are welcome! If you have a game idea or an improvement, create an issue or submit a pull request.
+```sh
+dotnet run --project tests/Games.Tests.csproj
+```
 
-ENJOY !! 🚀😀
+The test runner checks all ten solutions without third-party packages.

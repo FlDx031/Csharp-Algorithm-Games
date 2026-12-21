@@ -2,96 +2,75 @@ using System;
 
 class TicTacToe
 {
-    static char[] board = { '1', '2', '3', '4', '5', '6', '7', '8', '9' };
-    static char currentPlayer = 'X';
+    private static readonly int[,] WinningLines =
+    {
+        { 0, 1, 2 }, { 3, 4, 5 }, { 6, 7, 8 },
+        { 0, 3, 6 }, { 1, 4, 7 }, { 2, 5, 8 },
+        { 0, 4, 8 }, { 2, 4, 6 }
+    };
 
     public static void Main(string[] args)
     {
-        int moves = 0;
+        char[] board = { '1', '2', '3', '4', '5', '6', '7', '8', '9' };
+        char player = 'X';
 
         Console.WriteLine("Welcome to Tic-Tac-Toe!");
-        Console.WriteLine("Player X goes first.");
-
-        while (true)
+        PrintBoard(board);
+        for (int moves = 0; moves < board.Length;)
         {
-            PrintBoard();
-            Console.WriteLine($"Player {currentPlayer}'s turn. Enter a position (1-9):");
-
-            string input = Console.ReadLine();
-            if (int.TryParse(input, out int position) && position >= 1 && position <= 9)
+            Console.WriteLine($"Player {player}'s turn. Enter a position (1-9):");
+            var input = Console.ReadLine();
+            if (input == null)
+                return;
+            if (!int.TryParse(input, out int position) || !TryMove(board, position, player))
             {
-                if (MakeMove(position))
-                {
-                    moves++;
-                    if (CheckWinner())
-                    {
-                        PrintBoard();
-                        Console.WriteLine($"Player {currentPlayer} wins!");
-                        break;
-                    }
-
-                    if (moves == 9)
-                    {
-                        PrintBoard();
-                        Console.WriteLine("It's a draw!");
-                        break;
-                    }
-
-                    // Switch player
-                    currentPlayer = (currentPlayer == 'X') ? 'O' : 'X';
-                }
-                else
-                {
-                    Console.WriteLine("Invalid move! The cell is already occupied.");
-                }
+                Console.WriteLine("Choose an empty position from 1 to 9.");
+                continue;
             }
-            else
+
+            moves++;
+            PrintBoard(board);
+            if (GetWinner(board) == player)
             {
-                Console.WriteLine("Invalid input! Please enter a number between 1 and 9.");
+                Console.WriteLine($"Player {player} wins!");
+                return;
             }
+            player = player == 'X' ? 'O' : 'X';
+        }
+        Console.WriteLine("It's a draw!");
+    }
+
+    private static void PrintBoard(char[] board)
+    {
+        for (int i = 0; i < board.Length; i += 3)
+        {
+            if (i > 0)
+                Console.WriteLine(" ---------");
+            Console.WriteLine($"  {board[i]} | {board[i + 1]} | {board[i + 2]}");
         }
     }
 
-    static void PrintBoard()
+    public static bool TryMove(char[] board, int position, char player)
     {
-        Console.Clear();
-        Console.WriteLine($"  {board[0]} | {board[1]} | {board[2]} ");
-        Console.WriteLine(" ---------");
-        Console.WriteLine($"  {board[3]} | {board[4]} | {board[5]} ");
-        Console.WriteLine(" ---------");
-        Console.WriteLine($"  {board[6]} | {board[7]} | {board[8]} ");
-    }
-
-    static bool MakeMove(int position)
-    {
+        if (position < 1 || position > 9 || (player != 'X' && player != 'O'))
+            return false;
         int index = position - 1;
-        if (board[index] != 'X' && board[index] != 'O')
-        {
-            board[index] = currentPlayer;
-            return true;
-        }
-        return false;
+        if (board[index] == 'X' || board[index] == 'O')
+            return false;
+        board[index] = player;
+        return true;
     }
 
-    static bool CheckWinner()
+    public static char GetWinner(char[] board)
     {
-        // Winning combinations
-        int[,] winningPositions = {
-            { 0, 1, 2 }, { 3, 4, 5 }, { 6, 7, 8 }, // Rows
-            { 0, 3, 6 }, { 1, 4, 7 }, { 2, 5, 8 }, // Columns
-            { 0, 4, 8 }, { 2, 4, 6 }              // Diagonals
-        };
-
-        for (int i = 0; i < winningPositions.GetLength(0); i++)
+        for (int i = 0; i < WinningLines.GetLength(0); i++)
         {
-            if (board[winningPositions[i, 0]] == currentPlayer &&
-                board[winningPositions[i, 1]] == currentPlayer &&
-                board[winningPositions[i, 2]] == currentPlayer)
-            {
-                return true;
-            }
+            char mark = board[WinningLines[i, 0]];
+            if ((mark == 'X' || mark == 'O')
+                && mark == board[WinningLines[i, 1]]
+                && mark == board[WinningLines[i, 2]])
+                return mark;
         }
-
-        return false;
+        return '\0';
     }
 }
